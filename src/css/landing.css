@@ -1,0 +1,917 @@
+/* ============================================================
+   EVora — Landing page styles
+   Tokens live in tokens.css (imported first).
+   ============================================================ */
+@import './tokens.css';
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--porcelain);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.wrap{max-width:var(--container);margin:0 auto;padding-left:var(--edge);padding-right:var(--edge);}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--charge);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:'';
+  width:16px;height:1px;
+  background:var(--charge);
+  display:inline-block;
+}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-0.01em;color:var(--ink);}
+
+.serif-italic{font-style:italic;}
+
+::selection{background:var(--charge);color:var(--porcelain);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  html{scroll-behavior:auto;}
+}
+
+/* reveal-on-scroll */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity 0.8s ease, transform 0.8s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal-d1{transition-delay:0.08s;}
+.reveal-d2{transition-delay:0.16s;}
+.reveal-d3{transition-delay:0.24s;}
+
+/* ============ NAVBAR ============ */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:22px var(--edge);
+  display:flex; align-items:center; justify-content:space-between;
+  transition:padding 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  background:var(--porcelain);
+  border-bottom:1px solid #E5E7EB;
+}
+.navbar.scrolled{
+  padding:14px var(--edge);
+  background:rgba(246,245,242,0.92);
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 var(--hairline);
+}
+.nav-logo{display:flex; align-items:center; gap:10px; color:var(--harbor); transition:color 0.35s ease;}
+.nav-logo svg{height:26px; width:auto;}
+.nav-links{display:flex; align-items:center; gap:40px; list-style:none;}
+.nav-links a{
+  font-size:14px; font-weight:500; color:var(--harbor);
+  position:relative; padding:4px 0;
+  transition:color 0.3s ease;
+}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--charge); transition:width 0.3s ease, background 0.3s ease;
+}
+.nav-links a:hover{color:var(--charge);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a.active{color:var(--harbor);}
+.nav-links a.active::after{width:100%; background:var(--harbor);}
+
+/* ============ STANDARD PRIMARY BUTTON — Uiverse ripple (by cssbuttons-io), recolored ============
+   Applies to exactly two buttons: navbar "Sign In" and hero "Get Started"
+   (the only two elements carrying .btn-standard). Mechanics are the
+   supplied Uiverse liquid-fill animation, translated 1:1:
+   - Two overlapping circular ::before/::after pseudo-elements start below
+     the button (top:100%/180%) and rise into view on hover (top:-35%/-45%),
+     clipped by the button's own overflow:hidden + border-radius so the
+     rounded-corner shape is preserved exactly.
+   - Default border/text uses Slate Teal so the button reads as a calm
+     outline at rest; on hover the two circles converge into a solid
+     Harbor Teal fill and the border switches to the Jade accent, with
+     text flipping to Porcelain for contrast.
+   - Sizing, spacing, border-radius, and typography are untouched — only
+     the fill/border/text colors and the hover mechanism changed (this
+     replaces the previous lift+shadow hover with the ripple effect).
+   Transition timing is 350ms/450ms (within the requested 300–500ms
+   "smooth and premium" range), and the site-wide
+   prefers-reduced-motion rule (collapsing all transitions to ~0ms)
+   already covers this animation, so no separate reduced-motion override
+   is needed. */
+.btn-standard{
+  font-family:var(--mono); font-weight:500; letter-spacing:0.02em;
+  background:transparent; color:#1F3F44; /* Text (Default): Slate Teal */
+  border:1px solid #4A5A5E; /* Border: Slate Teal */
+  border-radius:8px;
+  display:inline-flex; align-items:center; justify-content:center;
+  white-space:nowrap;
+  position:relative; overflow:hidden; z-index:1;
+  cursor:pointer;
+  transition:color 350ms ease, border-color 350ms ease;
+}
+.btn-standard::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) scaleY(1) scaleX(1.25);
+  top:100%;
+  width:140%; height:180%;
+  background-color:rgba(31,63,68,0.06);
+  border-radius:50%;
+  display:block;
+  transition:all 450ms 80ms cubic-bezier(0.55,0,0.1,1);
+  z-index:-1;
+}
+.btn-standard::after{
+  content:"";
+  position:absolute;
+  left:55%;
+  transform:translateX(-50%) scaleY(1) scaleX(1.45);
+  top:180%;
+  width:160%; height:190%;
+  background-color:#16484D; /* Primary Fill (Hover): Harbor Teal */
+  border-radius:50%;
+  display:block;
+  transition:all 450ms 80ms cubic-bezier(0.55,0,0.1,1);
+  z-index:-1;
+}
+.btn-standard:hover{
+  color:#F8F7F2; /* Text (Hover): Porcelain */
+  border-color:#12E5A0; /* Accent: Jade */
+}
+.btn-standard:hover::before{
+  top:-35%;
+  background-color:#16484D;
+  transform:translateX(-50%) scaleY(1.3) scaleX(0.8);
+}
+.btn-standard:hover::after{
+  top:-45%;
+  background-color:#16484D;
+  transform:translateX(-50%) scaleY(1.3) scaleX(0.8);
+}
+.btn-standard:focus-visible{outline:2px solid #12E5A0; outline-offset:3px;}
+.nav-signin-btn{height:40px; padding:0 20px; font-size:13px;}
+.nav-toggle{display:none; flex-direction:column; gap:5px; width:24px; color:var(--harbor); transition:color 0.35s ease;}
+.nav-toggle span{height:1.5px; width:100%; background:currentColor; transition:0.3s;}
+.mobile-menu{
+  position:fixed; inset:0; background:var(--porcelain); z-index:99;
+  display:flex; flex-direction:column; justify-content:center; gap:28px;
+  padding:0 var(--edge);
+  transform:translateY(-100%); transition:transform 0.4s ease;
+}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{font-family:var(--serif); font-size:32px; color:var(--ink);}
+.mobile-menu .mm-cta{font-family:var(--mono); font-size:15px; color:var(--charge); margin-top:12px;}
+
+/* ============ ROUTE LINE (signature element) ============ */
+.route-rail{
+  position:absolute; left:calc(var(--edge) + 3px); top:0; bottom:0; width:2px;
+  display:none;
+}
+@media(min-width:1024px){ .route-rail.show-desktop{display:block;} }
+.route-rail svg{height:100%; width:2px; overflow:visible;}
+.route-line-path{
+  stroke:var(--hairline); stroke-width:2;
+}
+.route-line-progress{
+  stroke:var(--charge); stroke-width:2; stroke-dasharray:1 1; stroke-dashoffset:1;
+  transition:stroke-dashoffset 0.1s linear;
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  height:100vh;
+  height:100dvh;
+  min-height:560px;
+  padding:0 var(--edge);
+  display:flex; flex-direction:column; justify-content:center;
+  background:var(--porcelain);
+  border-bottom:1px solid var(--hairline);
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(560px 420px at 82% 8%, rgba(0,184,169,0.16), transparent 65%),
+    radial-gradient(700px 500px at -10% 100%, rgba(0,184,169,0.08), transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative; z-index:1;
+  max-width:var(--container); margin:0 auto; width:100%;
+  display:grid; grid-template-columns:45fr 55fr; column-gap:clamp(32px,5vw,72px); align-items:center;
+  padding-top:clamp(64px,9vh,92px);
+}
+.hero-content{min-width:0;}
+.hero-eyebrow{margin-bottom:clamp(12px,1.8vh,18px);}
+.hero h1{
+  font-size:clamp(38px, 4.6vw, 68px);
+  line-height:1.01;
+  letter-spacing:-0.015em;
+  max-width:none;
+  color:var(--ink);
+}
+.hero h1 em{
+  font-style:italic; color:var(--harbor);
+  position:relative;
+}
+.hero-sub{
+  font-size:clamp(15px,1.1vw,17px);
+  color:var(--slate);
+  max-width:44ch;
+  margin-top:clamp(14px,2vh,20px);
+  line-height:1.6;
+}
+.hero-actions{display:flex; align-items:baseline; gap:36px; margin-top:clamp(22px,3vh,32px); flex-wrap:wrap;}
+.btn-primary{
+  font-family:var(--mono); font-size:13.5px; font-weight:500; letter-spacing:0.02em;
+  background:var(--harbor); color:var(--porcelain);
+  height:44px; padding:0 25px; border-radius:2px;
+  display:inline-flex; align-items:center; gap:7px;
+}
+.btn-primary .dot{width:6px;height:6px;border-radius:50%;background:var(--charge);}
+
+.hero-get-started{height:52px; padding:0 20px; font-size:14.5px;}
+
+.link-scroll{
+  font-family:var(--mono); font-size:19px; color:var(--slate);
+  display:inline-flex; align-items:baseline; gap:8px;
+  border-bottom:1px solid var(--hairline); padding-bottom:8px;
+  transition:color 0.25s ease, border-color 0.25s ease;
+}
+.link-scroll:hover{color:var(--harbor); border-color:var(--harbor);}
+
+
+/* ============ HERO VISUAL — route instrument ============ */
+.hero-visual{
+  position:relative;
+  justify-self:end;
+  width:100%;
+  height:clamp(340px, 64vh, 560px);
+  max-width:520px;
+}
+.hv-frame{
+  position:relative;
+  height:100%;
+  border:1px solid rgba(249,250,250,0.1);
+  border-radius:6px;
+  background:linear-gradient(165deg, rgba(18,58,64,0.97), rgba(16,32,31,0.99));
+  overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(18,58,64,0.4), 0 10px 40px -12px rgba(18,58,64,0.3);
+}
+/* subtle dot grid — simplified "road network" texture, faded so the route stays primary */
+.hv-frame::before{
+  content:'';
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(249,250,250,0.09) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(circle at 62% 46%, #000 0%, transparent 72%);
+  mask-image:radial-gradient(circle at 62% 46%, #000 0%, transparent 72%);
+  opacity:0.55;
+  pointer-events:none;
+}
+
+.hv-svg{position:relative; z-index:1; width:100%; height:100%; display:block;}
+.hv-path-glow{fill:none; stroke:var(--charge); stroke-width:10; stroke-linecap:round; opacity:0.14; filter:blur(6px);}
+.hv-path-draw{
+  fill:none; stroke:url(#hvRouteGradient); stroke-width:2; stroke-linecap:round;
+  stroke-dasharray:1; stroke-dashoffset:1;
+  transition:stroke-dashoffset 2.1s cubic-bezier(.4,0,.2,1) 0.15s;
+}
+.hero-visual.in .hv-path-draw{stroke-dashoffset:0;}
+.hv-path-bg{fill:none; stroke:rgba(249,250,250,0.08); stroke-width:1.25;}
+
+/* inline labels beside each marker */
+.hv-node-label{font-family:var(--mono); font-size:12px; fill:var(--porcelain); font-weight:500;}
+.hv-node-label.muted{fill:rgba(249,250,250,0.45); font-weight:400; font-size:10.5px;}
+
+/* recommended marker: green ring, soft glow + pulse — the clear visual focus */
+.hv-node-glow{
+  fill:var(--charge); opacity:0.22; filter:blur(11px);
+  animation:hvGlowBreathe 3.6s ease-in-out infinite;
+}
+@keyframes hvGlowBreathe{0%,100%{opacity:0.15;} 50%{opacity:0.32;}}
+.hv-pulse-ring{
+  fill:none; stroke:var(--charge); stroke-width:1.5;
+  opacity:0; transform-origin:center;
+}
+.hero-visual.in .hv-pulse-ring{animation:hvPulseRing 2.6s ease-out 2s infinite;}
+@keyframes hvPulseRing{
+  0%{opacity:0.65; transform:scale(0.55);}
+  75%{opacity:0;}
+  100%{opacity:0; transform:scale(2.4);}
+}
+
+.hv-node-dot{transition:opacity 0.5s ease, transform 0.5s ease; opacity:0; transform:scale(0.4); transform-origin:center;}
+.hero-visual.in .hv-node-dot{opacity:1; transform:scale(1);}
+.hv-node-dot.d1{transition-delay:0.3s;}
+.hv-node-dot.d2{transition-delay:1.05s;}
+.hv-node-dot.d3{transition-delay:1.6s;}
+.hv-node-dot.d4{transition-delay:2.15s;}
+
+@media(max-width:1024px){
+  .hero-inner{column-gap:40px;}
+  .hero-visual{max-width:420px;}
+}
+@media(max-width:900px){
+  .hero{height:auto; min-height:100vh; min-height:100dvh; padding-bottom:40px;}
+  .hero-inner{grid-template-columns:1fr; row-gap:36px; padding-top:clamp(88px,14vh,110px);}
+  .hero-visual{justify-self:center; max-width:460px; height:clamp(400px,56vh,520px);}
+  .hero-content{text-align:left;}
+}
+@media(max-width:520px){
+  .hero-visual{height:400px;}
+  .hv-node-label{font-size:10.5px;}
+  .hv-node-label.muted{font-size:9.5px;}
+}
+
+/* ============ SECTION SCAFFOLD ============ */
+section{position:relative;}
+.section-pad{padding:82px var(--edge);}
+.section-head{max-width:640px; margin-bottom:48px;}
+.section-head h2{font-size:clamp(32px,4vw,52px); line-height:1.08; margin-top:20px;}
+.section-head p{color:var(--fog); font-size:17px; margin-top:18px; max-width:52ch;}
+
+/* ============ WHAT EVORA DOES — three decisions ============ */
+.decisions{background:var(--porcelain); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);}
+.decisions .section-pad{padding-top:96px; padding-bottom:104px;}
+.decisions .section-head{
+  max-width:640px; margin:0 auto 64px; text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+}
+.decisions .eyebrow{justify-content:center;}
+.decisions .section-head h2{margin-top:18px; font-size:clamp(32px,4vw,52px);}
+.decisions .section-head p{margin-top:16px;}
+
+.decision-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; align-items:stretch;
+}
+
+.decision-card{
+  position:relative;
+  display:flex; flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 44px -30px rgba(18,58,64,0.22);
+  transition:transform 0.45s cubic-bezier(.16,.8,.3,1), box-shadow 0.45s cubic-bezier(.16,.8,.3,1), border-color 0.45s ease;
+}
+.decision-card::before{
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--charge), rgba(0,184,169,0));
+  opacity:0.85;
+}
+.decision-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 46px 80px -28px rgba(18,58,64,0.32);
+  border-color:rgba(0,184,169,0.4);
+}
+
+.decision-card-visual{
+  position:relative;
+  height:216px;
+  background:
+    radial-gradient(120px 90px at 50% 78%, rgba(0,184,169,0.10), transparent 70%),
+    linear-gradient(180deg, #FCFDFD, var(--porcelain));
+  border-bottom:1px solid var(--hairline);
+}
+.decision-card-visual svg{position:absolute; inset:0; width:100%; height:100%;}
+.decision-card:hover .dc-float{transform:translateY(-4px);}
+.dc-float{transition:transform 0.6s cubic-bezier(.16,.8,.3,1);}
+.dc-pulse{animation:dcPulse 2.6s ease-in-out infinite;}
+@keyframes dcPulse{0%,100%{opacity:0.9; r:5;} 50%{opacity:0.25; r:11;}}
+.dc-dash{stroke-dasharray:5 6; animation:dcDash 2.4s linear infinite;}
+@keyframes dcDash{to{stroke-dashoffset:-22;}}
+.dc-sweep{transform-origin:160px 128px; animation:dcSweep 3.6s ease-in-out infinite;}
+@keyframes dcSweep{0%,100%{transform:rotate(-3deg);} 50%{transform:rotate(3deg);}}
+
+.decision-card-body{
+  padding:30px 30px 34px;
+  display:flex; flex-direction:column; flex:1;
+}
+.decision-card-tag{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--charge); margin-bottom:12px; display:block;
+}
+.decision-card-title{
+  font-family:var(--serif); font-style:italic; font-size:clamp(30px,3vw,38px);
+  color:var(--harbor); line-height:1; margin-bottom:14px;
+}
+.decision-card-body p{color:var(--fog); font-size:15.5px; line-height:1.65; max-width:36ch;}
+
+@media(max-width:980px){
+  .decision-grid{grid-template-columns:1fr; gap:22px;}
+  .decision-card-visual{height:196px;}
+}
+
+/* ============ ROAD AHEAD ============ */
+.roadahead{
+  background:var(--harbor);
+  overflow:hidden;
+  position:relative;
+}
+.roadahead .section-head{max-width:680px; margin-bottom:68px;}
+.roadahead .eyebrow{color:var(--charge);}
+.roadahead .eyebrow::before{background:var(--charge);}
+.roadahead .section-head h2{color:var(--porcelain);}
+.roadahead .section-head p{color:rgba(249,250,250,0.6);}
+
+.road-items{display:flex; flex-direction:column; gap:0;}
+
+.road-item{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 80px;
+  align-items:center;
+  padding:56px 0;
+  position:relative;
+}
+.road-item + .road-item{border-top:1px solid rgba(249,250,250,0.1);}
+.road-item.reverse{grid-template-columns:1fr 1fr;}
+.road-item.reverse .road-visual{order:2;}
+.road-item.reverse .road-copy{order:1;}
+.road-item.reverse .road-copy{text-align:right; align-items:flex-end;}
+.road-item.reverse .road-tags{justify-content:flex-end;}
+.road-item.reverse .road-ghost{right:auto; left:-10px; text-align:left;}
+
+/* ghost numeral — depth layer */
+.road-ghost{
+  position:absolute; top:-6%; right:-10px;
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(120px,16vw,240px);
+  color:rgba(249,250,250,0.045);
+  line-height:1; pointer-events:none; user-select:none;
+  z-index:0; text-align:right;
+  transition:transform 0.1s linear;
+}
+
+.road-copy{
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:flex-start;
+  opacity:0; transform:translateX(-26px);
+  transition:opacity 0.9s cubic-bezier(.16,.8,.3,1), transform 0.9s cubic-bezier(.16,.8,.3,1);
+}
+.road-item.reverse .road-copy{transform:translateX(26px);}
+.road-item.in .road-copy{opacity:1; transform:translateX(0);}
+
+.road-kicker{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--charge); margin-bottom:20px;
+}
+.road-title{
+  font-family:var(--serif); font-style:italic; font-size:clamp(30px,3.6vw,46px);
+  color:var(--porcelain); line-height:1.1; margin-bottom:20px;
+}
+.road-desc{
+  color:rgba(249,250,250,0.62); font-size:16.5px; line-height:1.75; max-width:42ch;
+}
+.road-tags{display:flex; gap:10px; margin-top:26px; flex-wrap:wrap;}
+.road-tag{
+  font-family:var(--mono); font-size:11px; letter-spacing:0.04em;
+  color:rgba(249,250,250,0.8);
+  border:1px solid rgba(249,250,250,0.18);
+  padding:7px 13px; border-radius:100px;
+}
+
+.road-visual{
+  position:relative; z-index:1;
+  opacity:0; transform:scale(0.93) translateY(16px);
+  transition:opacity 1s cubic-bezier(.16,.8,.3,1) 0.12s, transform 1s cubic-bezier(.16,.8,.3,1) 0.12s;
+}
+.road-item.in .road-visual{opacity:1; transform:scale(1) translateY(0);}
+
+.road-card{
+  background:var(--porcelain);
+  border-radius:6px;
+  padding:clamp(18px,2.2vw,28px);
+  max-width:330px;
+  margin:0 auto;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.35), 0 2px 0 rgba(255,255,255,0.04) inset;
+  transition:transform 0.5s cubic-bezier(.16,.8,.3,1), box-shadow 0.5s ease;
+}
+.road-item:nth-child(odd) .road-card{transform:rotate(-0.6deg);}
+.road-item:nth-child(even) .road-card{transform:rotate(0.6deg);}
+.road-item:hover .road-card{transform:rotate(0deg) translateY(-6px); box-shadow:0 40px 80px -20px rgba(0,0,0,0.45);}
+.road-card svg{width:100%; height:auto; display:block;}
+
+.road-pulse{animation:roadPulse 2.4s ease-in-out infinite;}
+@keyframes roadPulse{
+  0%,100%{opacity:1; r:3.5;}
+  50%{opacity:0.35; r:8;}
+}
+.road-dash{stroke-dasharray:6 5; animation:roadDash 1.6s linear infinite;}
+@keyframes roadDash{to{stroke-dashoffset:-22;}}
+
+
+/* ============ PHILOSOPHY ============ */
+.philosophy{
+  background:var(--porcelain); color:var(--ink);
+  padding:114px var(--edge);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid var(--hairline);
+}
+.philosophy-eyebrow{
+  justify-content:center; color:var(--charge); margin-bottom:0;
+  opacity:0; transition:opacity 1.1s ease;
+}
+.philosophy-eyebrow.in{opacity:1;}
+.philosophy-quote{
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  font-size:clamp(32px, 5vw, 66px);
+  line-height:1.22;
+  color:var(--ink);
+  max-width:20ch;
+  margin:26px auto 0;
+  opacity:0; transition:opacity 1.3s ease 0.15s;
+}
+.philosophy-quote.in{opacity:1;}
+.philosophy-attribution{
+  font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--slate); margin-top:20px;
+  opacity:0; transition:opacity 1.1s ease 0.35s;
+}
+.philosophy-attribution.in{opacity:1;}
+.philosophy-divider{
+  width:48px; height:1px; background:var(--hairline);
+  margin:36px auto 0;
+  opacity:0; transition:opacity 1.1s ease 0.45s;
+}
+.philosophy-divider.in{opacity:1;}
+.philosophy-support{
+  font-family:var(--serif); font-style:italic; font-size:clamp(17px,1.6vw,21px);
+  color:var(--fog); line-height:1.7;
+  max-width:46ch; margin:22px auto 0;
+  opacity:0; transition:opacity 1.1s ease 0.55s;
+}
+.philosophy-support.in{opacity:1;}
+
+/* ============ FAQ ============ */
+.faq{
+  background:var(--harbor);
+  border-top:1px solid rgba(249,250,250,0.1);
+  position:relative;
+}
+.faq .section-head h2{color:var(--porcelain);}
+.faq-list{max-width:800px;}
+.faq-item{border-bottom:1px solid rgba(249,250,250,0.14);}
+.faq-q{
+  width:100%; display:flex; align-items:baseline; gap:24px; text-align:left;
+  padding:22px 0; background:none;
+}
+.faq-num{font-family:var(--mono); font-size:13px; color:var(--charge); flex-shrink:0; padding-top:2px;}
+.faq-q-text{font-family:var(--serif); font-size:clamp(19px,2.2vw,25px); color:var(--porcelain); flex:1;}
+.faq-icon{
+  width:20px; height:20px; flex-shrink:0; position:relative; margin-top:6px;
+}
+.faq-icon::before, .faq-icon::after{
+  content:''; position:absolute; background:var(--charge); transition:transform 0.3s ease;
+}
+.faq-icon::before{width:100%; height:1.5px; top:50%; left:0; transform:translateY(-50%);}
+.faq-icon::after{width:1.5px; height:100%; left:50%; top:0; transform:translateX(-50%);}
+.faq-item.open .faq-icon::after{transform:translateX(-50%) rotate(90deg); opacity:0;}
+.faq-a{
+  max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.4s ease;
+}
+.faq-item.open .faq-a{max-height:260px; padding-bottom:30px;}
+.faq-a-inner{padding-left:calc(13px + 24px); color:rgba(249,250,250,0.68); font-size:16px; max-width:56ch; line-height:1.7;}
+
+/* ============ CONTACT US ============ */
+.contact{
+  background:var(--harbor);
+  border-top:1px solid rgba(249,250,250,0.14);
+  border-bottom:1px solid rgba(249,250,250,0.14);
+}
+.contact .section-pad{padding-top:112px; padding-bottom:120px;}
+
+.contact-grid{
+  display:grid; grid-template-columns:0.8fr 1.2fr;
+  gap:clamp(48px,7vw,96px); align-items:start;
+}
+
+/* — left: intro + meta — */
+.contact-info h2{
+  margin-top:20px; font-size:clamp(30px,3.2vw,42px); line-height:1.14; color:var(--porcelain);
+  max-width:15ch;
+}
+.contact-info > p{color:rgba(249,250,250,0.62); font-size:16.5px; line-height:1.72; margin-top:18px; max-width:36ch;}
+
+.contact-meta-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:36px 28px;
+  margin-top:56px; padding-top:36px; border-top:1px solid rgba(249,250,250,0.14);
+}
+.contact-meta-item{display:flex; flex-direction:column; gap:9px;}
+.contact-meta-label{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:0.11em; text-transform:uppercase;
+  color:var(--charge);
+}
+.contact-meta-value{font-size:16px; color:var(--porcelain); line-height:1.4;}
+
+/* — right: minimal underline form — */
+.contact-form{max-width:640px;}
+.contact-form-row{display:grid; grid-template-columns:1fr 1fr; column-gap:40px;}
+.contact-field{position:relative; margin-bottom:38px;}
+.contact-field label{
+  display:flex; align-items:baseline; gap:6px;
+  font-family:var(--mono); font-size:11px; letter-spacing:0.09em; text-transform:uppercase;
+  color:var(--charge); margin-bottom:13px;
+}
+.contact-field label .optional{
+  font-family:var(--sans); font-size:12.5px; letter-spacing:0; text-transform:none; color:rgba(249,250,250,0.5); opacity:1;
+}
+.contact-field input, .contact-field textarea{
+  width:100%; border:none; border-bottom:1px solid rgba(249,250,250,0.25); background:transparent;
+  font-family:var(--sans); font-size:17px; color:var(--porcelain); padding:9px 1px 12px;
+  transition:color 0.25s ease;
+}
+.contact-field input::placeholder, .contact-field textarea::placeholder{color:rgba(249,250,250,0.4); opacity:1;}
+.contact-field input:focus, .contact-field textarea:focus{outline:none;}
+.contact-field::after{
+  content:''; position:absolute; left:0; bottom:0; height:1.5px; width:0;
+  background:var(--charge);
+  transition:width 0.4s cubic-bezier(.16,.8,.3,1);
+}
+.contact-field:focus-within::after{width:100%;}
+.contact-field:focus-within label{color:var(--porcelain);}
+.contact-field textarea{resize:vertical; min-height:104px; line-height:1.65; padding-top:8px;}
+.contact-submit{margin-top:6px;}
+.contact-submit .dot{background:var(--charge);}
+
+/* ============ FINAL CTA — Contact invitation ============ */
+/* The closing section before the footer. Deliberately quieter than the
+   Hero: no instrument panel, no big serif/italic flourish word — just an
+   eyebrow, one headline, one line of supporting copy, and two calls to
+   action, so it reads as a final invitation rather than a second Hero. */
+.final-cta{
+  background:var(--porcelain); color:var(--ink); text-align:center;
+  padding:clamp(96px,14vh,152px) var(--edge) clamp(88px,12vh,136px);
+  position:relative; overflow:hidden;
+}
+/* radial glow — a very faint Charge Teal wash breathing outward from the
+   center-top (swapped from the old Harbor-tinted glow now that the
+   section sits on Porcelain); and a faint dot-grid "route network"
+   texture underneath it, echoing the hero instrument's own background
+   texture at an even lower opacity so it reads as ambience on a light
+   surface, not a repeated motif. */
+.final-cta-bg{position:absolute; inset:0; pointer-events:none; z-index:0;}
+.final-cta-bg::before{
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(720px 460px at 50% 6%, rgba(0,184,169,0.06), transparent 70%);
+}
+.final-cta-bg::after{
+  content:'';
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(18,58,64,0.05) 1px, transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(circle at 50% 32%, #000 0%, transparent 72%);
+  mask-image:radial-gradient(circle at 50% 32%, #000 0%, transparent 72%);
+  opacity:0.5;
+}
+.final-cta-inner{position:relative; z-index:1; max-width:700px; margin:0 auto;}
+.final-cta-tag{justify-content:center;}
+.final-cta h2{
+  font-size:clamp(32px,5vw,56px); color:var(--ink); margin-top:22px; line-height:1.16;
+}
+.final-cta-sub{
+  color:var(--fog); font-size:17px; line-height:1.7;
+  margin-top:20px; max-width:48ch; margin-left:auto; margin-right:auto;
+}
+
+/* Scroll cue — replaces CTA buttons entirely. This section's only job is
+   to hand the visitor off to the Contact form immediately below, so
+   instead of a second conversion point it closes with a quiet "continue
+   down" signal: a thin vertical line with a small Charge Teal pulse
+   traveling its length on a loop, and a faint chevron beneath it. Both
+   motions are slow and small (no bounce, no scale) to stay premium. */
+.final-cta-scroll-cue{
+  margin-top:clamp(56px,9vh,84px);
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  color:rgba(16,32,31,0.35);
+}
+.final-cta-scroll-line{
+  position:relative;
+  width:1px; height:46px;
+  background:rgba(16,32,31,0.14);
+  overflow:hidden;
+}
+.final-cta-scroll-pulse{
+  position:absolute; top:-24%; left:0;
+  width:100%; height:24%;
+  background:var(--charge);
+  animation:finalCtaScrollPulse 2.8s ease-in-out infinite;
+}
+@keyframes finalCtaScrollPulse{
+  0%{top:-24%; opacity:0;}
+  18%{opacity:0.85;}
+  82%{opacity:0.85;}
+  100%{top:100%; opacity:0;}
+}
+.final-cta-scroll-chevron{
+  width:14px; height:8px;
+  animation:finalCtaChevronDrift 2.8s ease-in-out infinite;
+}
+@keyframes finalCtaChevronDrift{
+  0%,100%{transform:translateY(0); opacity:0.5;}
+  50%{transform:translateY(3px); opacity:0.85;}
+}
+@media(prefers-reduced-motion: reduce){
+  .final-cta-scroll-pulse, .final-cta-scroll-chevron{animation:none; opacity:0.6;}
+}
+
+/* ============ FOOTER ============ */
+footer{background:var(--slate); padding:48px var(--edge) 26px; border-top:1px solid rgba(249,250,250,0.14);}
+.footer-top{
+  display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:48px;
+  padding-bottom:38px; border-bottom:1px solid rgba(249,250,250,0.14);
+}
+.footer-brand svg{height:30px; width:auto; margin-bottom:18px;}
+.footer-brand p{color:rgba(249,250,250,0.65); font-size:14.5px; max-width:30ch; line-height:1.6;}
+.footer-col h4{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase;
+  color:rgba(249,250,250,0.5); margin-bottom:18px;
+}
+.footer-col ul{list-style:none; display:flex; flex-direction:column; gap:12px;}
+.footer-col a{font-size:14.5px; color:var(--porcelain); transition:color 0.2s ease;}
+.footer-col a:hover{color:var(--charge);}
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center; padding-top:20px;
+  font-family:var(--mono); font-size:12px; color:rgba(249,250,250,0.55); flex-wrap:wrap; gap:12px;
+}
+
+/* ============ SEND MESSAGE BUTTON — original EVora interaction ============ */
+/* Purpose-built for this one button; no third-party component or animation
+   library involved. The interaction is meant to read as "your message is
+   being routed and delivered" — a quiet nod to EVora's own route/progress
+   visual language elsewhere on the page (the hero's route-line draw, the
+   Road Ahead cards' progress dashes) rather than a generic spinner.
+
+   Three states, toggled by JS adding/removing classes on the button
+   (see the script at the bottom of the page):
+     .btn-send            — idle. Charge Teal fill, Harbor Teal label + a
+                             small paper-plane glyph (flipped from the
+                             original Harbor-fill/Porcelain-label combo
+                             now that the contact section itself sits on
+                             Harbor Teal — this keeps the button standing
+                             out instead of blending into the section bg).
+                             Hover lifts the button a couple of px and
+                             nudges the plane forward/up a few degrees, as
+                             if it's primed — no scaling, no glow.
+     .btn-send.is-sending  — the label/plane cross-fade out and a 2px
+                             Harbor Teal line draws left-to-right along
+                             the bottom edge over ~900ms (CSS keyframe,
+                             timed to match the JS timeout that flips to
+                             the success state). This is the "sending"
+                             beat — literal, not decorative.
+     .btn-send.is-success — label/plane are swapped (via CSS grid stacking
+                             so both live in the same cell and simply
+                             cross-fade — no layout jump) for a checkmark
+                             that draws itself in with stroke-dashoffset
+                             plus "Message Sent", then everything reverses
+                             back to idle after the JS-driven 3s timeout.
+
+   Button width is fixed via min-width so none of the three states change
+   its footprint in the form. Colors are pulled straight from the existing
+   design tokens (no new palette introduced):
+     bg (idle)      -> Charge Teal   var(--charge)  #00B8A9
+     bg (hover)     -> Jade          #12E5A0 (existing accent token, used
+                       here as a lighter hover step above Charge Teal)
+     label/icon     -> Harbor Teal   var(--harbor)
+     progress line + checkmark -> Harbor Teal var(--harbor), so they read
+                       against the Charge Teal fill                       */
+.btn-send{
+  display:grid;
+  grid-template-columns:1fr;
+  justify-items:center;
+  align-items:center;
+  min-width:196px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--charge);
+  color:var(--harbor);
+  transition:background-color 0.4s ease, transform 0.35s cubic-bezier(.25,.7,.4,1), box-shadow 0.35s ease;
+}
+.btn-send-face{
+  grid-area:1/1;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  transition:opacity 0.4s ease, transform 0.4s ease;
+}
+.btn-send-icon{
+  width:15px; height:15px; flex-shrink:0;
+  fill:none; stroke:var(--harbor); stroke-width:1.4;
+  stroke-linecap:round; stroke-linejoin:round;
+  transition:transform 0.4s cubic-bezier(.25,.7,.4,1);
+}
+.btn-send-check{
+  width:15px; height:15px; flex-shrink:0;
+  fill:none; stroke:var(--harbor); stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.btn-send-check path{
+  stroke-dasharray:20;
+  stroke-dashoffset:20;
+  transition:stroke-dashoffset 0.5s cubic-bezier(.4,0,.2,1) 0.12s;
+}
+.btn-send.is-success .btn-send-check path{stroke-dashoffset:0;}
+
+/* idle <-> hover: gentle lift, no scale, plane nudges forward as if primed */
+.btn-send:hover:not(:disabled){
+  background:#12E5A0; /* Jade (Hover) — lighter than idle Charge Teal for a subtle lift */
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px -14px rgba(18,58,64,0.45);
+}
+.btn-send:hover:not(:disabled) .btn-send-icon{
+  transform:translate(2px,-1px) rotate(-6deg);
+}
+.btn-send:active:not(:disabled){transform:translateY(0);}
+
+/* idle -> sending: label/plane fade down, progress line takes over */
+.btn-send.is-sending,
+.btn-send.is-success{transform:translateY(0); box-shadow:none;}
+.btn-send.is-sending .btn-send-idle,
+.btn-send.is-success .btn-send-idle{opacity:0; transform:translateY(-6px); pointer-events:none;}
+
+.btn-send-success{opacity:0; transform:translateY(6px); pointer-events:none;}
+.btn-send.is-success .btn-send-success{opacity:1; transform:translateY(0);}
+
+.btn-send-progress{
+  position:absolute; left:0; bottom:0; height:2px; width:100%;
+  background:var(--harbor);
+  transform:scaleX(0); transform-origin:left center;
+  opacity:0;
+}
+.btn-send.is-sending .btn-send-progress{
+  opacity:1;
+  animation:sendProgress 0.9s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes sendProgress{
+  from{transform:scaleX(0);}
+  to{transform:scaleX(1);}
+}
+
+.btn-send:disabled{cursor:default;}
+.btn-send:focus-visible{
+  outline:2px solid var(--charge);
+  outline-offset:3px;
+}
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+@media(prefers-reduced-motion: reduce){
+  .btn-send, .btn-send-face, .btn-send-icon, .btn-send-progress, .btn-send-check path{
+    transition-duration:0.001ms !important;
+    animation-duration:0.001ms !important;
+  }
+}
+
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .nav-links, .nav-signin-btn{display:none;}
+  .nav-toggle{display:flex;}
+  .roadahead .section-head{flex-direction:column; align-items:flex-start; gap:16px;}
+  .road-item, .road-item.reverse{grid-template-columns:1fr; gap:36px; padding:42px 0;}
+  .road-item.reverse .road-visual{order:1;}
+  .road-item.reverse .road-copy{order:2; text-align:left; align-items:flex-start;}
+  .road-item.reverse .road-tags{justify-content:flex-start;}
+  .road-item .road-visual{order:1;}
+  .road-item .road-copy{order:2;}
+  .road-ghost, .road-item.reverse .road-ghost{font-size:96px; right:0; left:auto; text-align:right;}
+  .philosophy{padding:78px var(--edge);}
+  .contact-grid{grid-template-columns:1fr; gap:52px;}
+  .contact-meta-grid{margin-top:40px; padding-top:28px;}
+  .contact-form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr; row-gap:40px;}
+}
+@media(max-width:560px){
+  .contact-meta-grid{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .footer-top{grid-template-columns:1fr;}
+  .hero{padding-top:96px; padding-bottom:44px;}
+  .hero-sub{margin-top:16px;}
+  .hero-actions{margin-top:24px;}
+  .hero-instrument{margin-top:32px !important; padding:18px 20px 20px;}
+  .section-pad{padding:60px var(--edge);}
+}

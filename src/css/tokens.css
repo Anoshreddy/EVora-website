@@ -1,0 +1,31 @@
+/* ============================================================
+   EVora — shared design tokens
+   Single source of truth for color, type, and layout primitives.
+   Imported by both landing.css and auth.css.
+   ============================================================ */
+:root{
+  --porcelain:#F6F5F2;
+  --surface:#FFFFFF;
+  --harbor:#123A40;
+  --harbor-deep:#0D2B30;
+  --slate:#4A5A5E;
+  --charge:#00B8A9;
+  --accent-green:#12E5A0;
+  --ink:#10201F;
+  --fog:#5C6C6C;
+  --hairline:#DDE4E3;
+  --confirm:#1F9D6C;
+  --amber:#E0A526;
+  --alert:#D64545;
+
+  --serif:'Instrument Serif', Georgia, serif;
+  --sans:'IBM Plex Sans', -apple-system, sans-serif;
+  --mono:'IBM Plex Mono', 'Courier New', monospace;
+
+  --container: 1180px;
+  --edge: clamp(24px, 5vw, 64px);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}

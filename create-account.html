@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>EVora — Create your account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/css/auth.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- ============ LEFT: brand visual panel ============ -->
+  <aside class="auth-visual" id="authVisual">
+    <div class="auth-visual-bg"></div>
+    <div class="auth-visual-sheen"></div>
+    <div class="auth-visual-ring" aria-hidden="true"></div>
+
+    <a href="index.html" class="auth-logo" aria-label="EVora home">
+      <svg viewBox="0 0 204 42" xmlns="http://www.w3.org/2000/svg">
+        <line x1="21" y1="36.4" x2="21" y2="21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="21" y1="21" x2="11.2" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="21" y1="21" x2="30.8" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="21" cy="21" r="2.45" fill="#00B8A9"/>
+        <line x1="60.4" y1="5.5" x2="60.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60.4" y1="5.5" x2="74.4" y2="5.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60.4" y1="20.6" x2="70" y2="20.6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60.4" y1="35.7" x2="74.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="86.9" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="119.3" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="140.7" cy="25.4" r="9.76" fill="none" stroke="currentColor" stroke-width="5.5"/>
+        <line x1="163.5" y1="35.7" x2="163.5" y2="15.1" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M163.5 15.1 Q163.5 10.7 170.9 12.9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="193" y1="15.1" x2="184.9" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="193" y1="15.1" x2="201.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+
+    <div class="auth-visual-center">
+      <div class="auth-visual-content">
+        <div class="auth-eyebrow">JOIN EVORA • FREE TO START</div>
+        <h1>Start your<br><em>journey.</em></h1>
+        <p>Create your account to begin — it takes less than a minute.</p>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute">
+      <g id="logoMarkFull" fill="none" stroke="currentColor" stroke-linecap="round">
+        <line x1="21" y1="36.4" x2="21" y2="21" stroke-width="3.5"/>
+        <line x1="21" y1="21" x2="11.2" y2="6.3" stroke-width="3.5"/>
+        <line x1="21" y1="21" x2="30.8" y2="6.3" stroke-width="3.5"/>
+        <line x1="60.4" y1="5.5" x2="60.4" y2="35.7" stroke-width="5.5"/>
+        <line x1="60.4" y1="5.5" x2="74.4" y2="5.5" stroke-width="5.5"/>
+        <line x1="60.4" y1="20.6" x2="70" y2="20.6" stroke-width="5.5"/>
+        <line x1="60.4" y1="35.7" x2="74.4" y2="35.7" stroke-width="5.5"/>
+        <line x1="86.9" y1="5.5" x2="103.1" y2="35.7" stroke-width="5.5"/>
+        <line x1="119.3" y1="5.5" x2="103.1" y2="35.7" stroke-width="5.5"/>
+        <circle cx="140.7" cy="25.4" r="9.76" stroke-width="5.5"/>
+        <line x1="163.5" y1="35.7" x2="163.5" y2="15.1" stroke-width="5.5"/>
+        <path d="M163.5 15.1 Q163.5 10.7 170.9 12.9" stroke-width="5.5"/>
+        <line x1="193" y1="15.1" x2="184.9" y2="35.7" stroke-width="5.5"/>
+        <line x1="193" y1="15.1" x2="201.1" y2="35.7" stroke-width="5.5"/>
+      </g>
+    </svg>
+
+    <div class="auth-visual-footer"><span class="dot"></span>ENCRYPTED CONNECTION · EVORA © 2026</div>
+  </aside>
+
+  <!-- ============ RIGHT: form panel ============ -->
+  <main class="auth-main">
+
+    <div class="auth-mobile-header">
+      <svg viewBox="0 0 204 42" xmlns="http://www.w3.org/2000/svg" style="color:#123A40">
+        <use href="#logoMarkFull"/>
+      </svg>
+    </div>
+
+    <form class="auth-card" id="screen-create" novalidate>
+      <div class="auth-card-head">
+        <div class="auth-card-kicker">NEW HERE</div>
+        <h2>Create your account</h2>
+        <p>Free to start — set up EVora in under a minute.</p>
+      </div>
+
+      <div class="field">
+        <label for="ca-name">Full Name</label>
+        <div class="field-input-wrap">
+          <input id="ca-name" type="text" autocomplete="name" placeholder="Jordan Miles" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ca-email">Email</label>
+        <div class="field-input-wrap">
+          <input id="ca-email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ca-pass">Password</label>
+        <div class="field-input-wrap">
+          <input id="ca-pass" type="password" autocomplete="new-password" placeholder="Create a password" class="has-toggle" required>
+          <button type="button" class="field-toggle" data-toggle-for="ca-pass" aria-label="Show password">
+            <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.9 17.9A11 11 0 0 1 12 19c-7 0-11-7-11-7a20 20 0 0 1 4.2-5.1M9.9 5.2A10.7 10.7 0 0 1 12 5c7 0 11 7 11 7a20 20 0 0 1-2.2 3"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ca-confirm">Confirm Password</label>
+        <div class="field-input-wrap">
+          <input id="ca-confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" class="has-toggle" required>
+          <button type="button" class="field-toggle" data-toggle-for="ca-confirm" aria-label="Show password">
+            <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.9 17.9A11 11 0 0 1 12 19c-7 0-11-7-11-7a20 20 0 0 1 4.2-5.1M9.9 5.2A10.7 10.7 0 0 1 12 5c7 0 11 7 11 7a20 20 0 0 1-2.2 3"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+          </button>
+        </div>
+        <p class="field-hint" id="ca-match-hint" style="display:none;">Passwords match</p>
+      </div>
+
+      <div class="check-row terms">
+        <span class="checkbox">
+          <input type="checkbox" id="ca-terms" required>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <label for="ca-terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-standard" data-loading-text="Creating account…">
+          <span class="spinner"></span><span class="btn-label">Create Account</span>
+        </button>
+      </div>
+
+      <div class="divider"><span>or</span></div>
+
+      <button type="button" class="btn-social" data-action="google">
+        <svg viewBox="0 0 20 20"><path fill="#4285F4" d="M19.6 10.23c0-.68-.06-1.36-.18-2H10v3.79h5.4a4.62 4.62 0 0 1-2 3.03v2.5h3.23c1.9-1.75 2.97-4.33 2.97-7.32Z"/><path fill="#34A853" d="M10 20c2.7 0 4.96-.89 6.62-2.42l-3.23-2.5c-.9.6-2.06.96-3.4.96-2.6 0-4.8-1.76-5.6-4.12H1.06v2.59A10 10 0 0 0 10 20Z"/><path fill="#FBBC05" d="M4.4 11.92a6 6 0 0 1 0-3.84V5.49H1.06a10 10 0 0 0 0 9.02l3.34-2.59Z"/><path fill="#EA4335" d="M10 3.96c1.47 0 2.79.51 3.83 1.5l2.87-2.87A9.65 9.65 0 0 0 10 0 10 10 0 0 0 1.06 5.49l3.34 2.59C5.2 5.72 7.4 3.96 10 3.96Z"/></svg>
+        Continue with Google
+      </button>
+
+      <p class="auth-switch">Already have an account? <a href="signin.html">Sign In</a></p>
+    </form>
+  </main>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script type="module" src="/src/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>EVora — Add Vehicle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/css/dashboard.css">
+<link rel="stylesheet" href="/src/css/add-vehicle.css">
+</head>
+<body>
+
+<div class="dash-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="dash-sidebar" id="dashSidebar">
+    <div class="dash-sidebar-bg" aria-hidden="true"></div>
+
+    <div class="dash-sidebar-top">
+      <a href="index.html" class="dash-logo" aria-label="EVora home">
+        <svg viewBox="0 0 204 42" xmlns="http://www.w3.org/2000/svg">
+          <line x1="21" y1="36.4" x2="21" y2="21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="21" y1="21" x2="11.2" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="21" y1="21" x2="30.8" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="21" cy="21" r="2.45" fill="#00B8A9"/>
+          <line x1="60.4" y1="5.5" x2="60.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="60.4" y1="5.5" x2="74.4" y2="5.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="60.4" y1="20.6" x2="70" y2="20.6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="60.4" y1="35.7" x2="74.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="86.9" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="119.3" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="140.7" cy="25.4" r="9.76" fill="none" stroke="currentColor" stroke-width="5.5"/>
+          <line x1="163.5" y1="35.7" x2="163.5" y2="15.1" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M163.5 15.1 Q163.5 10.7 170.9 12.9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="193" y1="15.1" x2="184.9" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="193" y1="15.1" x2="201.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <button class="dash-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 9 12l6 7"/></svg>
+      </button>
+    </div>
+
+    <a href="settings.html" class="dash-user" aria-label="Signed in — view profile in Settings">
+      <div class="dash-user-avatar profile-avatar" data-user-initial>—</div>
+      <div class="dash-user-meta">
+        <div class="dash-user-name" data-user-name>—</div>
+        <div class="dash-user-email" data-user-email></div>
+      </div>
+    </a>
+
+    <nav class="dash-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html" class="dash-nav-link ">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="journey-planner.html" class="dash-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.2 17.8 15.8 6.2"/></svg>
+        <span>Journey Planner</span>
+      </a>
+      <a href="nearby-chargers.html" class="dash-nav-link ">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <span>Nearby Chargers</span>
+      </a>
+      <a href="vehicles.html" class="dash-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 4.6 8.8A2 2 0 0 1 6.5 7.5h11a2 2 0 0 1 1.9 1.3l1.6 4.7"/><rect x="2.5" y="13.5" width="19" height="5" rx="1.5"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg>
+        <span>Vehicles</span>
+      </a>
+      <a href="charging-history.html" class="dash-nav-link ">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>Charging History</span>
+      </a>
+      <a href="notifications.html" class="dash-nav-link ">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5Z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>
+        <span>Notifications</span>
+      </a>
+      <a href="settings.html" class="dash-nav-link ">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 15.5h.01" stroke-linecap="round"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="dash-sidebar-foot">
+      <button class="dash-signout" data-action="sign-out" data-loading-text="Signing out…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5.5A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H9"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="dash-scrim" id="dashScrim"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="dash-main">
+
+    <!-- mobile topbar -->
+    <header class="dash-topbar">
+      <button class="dash-menu-btn" id="menuOpenBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="index.html" class="dash-topbar-logo" aria-label="EVora home">
+        <svg viewBox="0 0 204 42" xmlns="http://www.w3.org/2000/svg">
+          <line x1="21" y1="36.4" x2="21" y2="21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="21" y1="21" x2="11.2" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="21" y1="21" x2="30.8" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="21" cy="21" r="2.45" fill="#00B8A9"/>
+          <line x1="60.4" y1="5.5" x2="60.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="60.4" y1="5.5" x2="74.4" y2="5.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="60.4" y1="20.6" x2="70" y2="20.6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="60.4" y1="35.7" x2="74.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="86.9" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="119.3" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="140.7" cy="25.4" r="9.76" fill="none" stroke="currentColor" stroke-width="5.5"/>
+          <line x1="163.5" y1="35.7" x2="163.5" y2="15.1" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M163.5 15.1 Q163.5 10.7 170.9 12.9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="193" y1="15.1" x2="184.9" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="193" y1="15.1" x2="201.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <span style="width:38px"></span>
+    </header>
+
+    <div class="dash-content" id="top">
+
+      <!-- ============ ADD VEHICLE ============ -->
+      <section class="dash-section reveal in">
+        <div class="dash-section-head">
+          <div><h2>Add Your <em>First EV</em></h2><p>Add your electric vehicle to unlock intelligent journey planning, battery-aware routing, and personalized charging recommendations.</p></div>
+        </div>
+
+        <form id="addVehicleForm" novalidate>
+          <div class="vehicle-form-grid">
+
+            <!-- LEFT: form -->
+            <div class="vehicle-form-col">
+
+              <div class="form-card" id="vehicleInfoCard">
+                <div class="form-card-head">
+                  <span class="form-card-step">Step 1</span>
+                  <h3>Vehicle Information</h3>
+                </div>
+
+                <div class="field-error-summary" id="formErrorSummary" role="alert">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 15.5h.01"/></svg>
+                  <span id="formErrorSummaryText">Please complete all required fields.</span>
+                </div>
+
+                <!-- Brand -->
+                <div class="vstep" data-step="brand">
+                  <div class="vstep-rail">
+                    <span class="vstep-dot"><span>1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    <span class="vstep-line"></span>
+                  </div>
+                  <div class="vstep-body">
+                    <div class="vstep-label-row">
+                      <label for="brandInput">Brand</label>
+                      <span class="combo-tag">Search or type your own</span>
+                    </div>
+                    <div class="combo is-loading" id="brandWrap">
+                      <div class="combo-control">
+                        <input type="text" id="brandInput" class="combo-input" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="brandListbox" aria-autocomplete="list" aria-describedby="brandError" autocomplete="off" spellcheck="false" placeholder="Loading brands…" disabled>
+                        <button type="button" class="combo-clear-btn" id="brandClear" aria-label="Clear brand" tabindex="-1">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        <div class="select-skeleton" aria-hidden="true"></div>
+                      </div>
+                      <ul class="combo-listbox" id="brandListbox" role="listbox" aria-label="Brand options" aria-hidden="true"></ul>
+                    </div>
+                    <p class="vstep-hint is-error" id="brandError" data-error-for="brand" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 15.5h.01"/></svg>
+                      Please select a brand.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Model -->
+                <div class="vstep" data-step="model">
+                  <div class="vstep-rail">
+                    <span class="vstep-dot"><span>2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    <span class="vstep-line"></span>
+                  </div>
+                  <div class="vstep-body">
+                    <div class="vstep-label-row">
+                      <label for="modelInput">Model</label>
+                      <span class="combo-tag">Search or type your own</span>
+                    </div>
+                    <div class="combo" id="modelWrap">
+                      <div class="combo-control">
+                        <input type="text" id="modelInput" class="combo-input" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="modelListbox" aria-autocomplete="list" aria-describedby="modelError" autocomplete="off" spellcheck="false" placeholder="Select a brand first" disabled>
+                        <button type="button" class="combo-clear-btn" id="modelClear" aria-label="Clear model" tabindex="-1">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        <svg class="select-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                        <div class="select-skeleton" aria-hidden="true"></div>
+                      </div>
+                      <ul class="combo-listbox" id="modelListbox" role="listbox" aria-label="Model options" aria-hidden="true"></ul>
+                    </div>
+                    <p class="vstep-hint is-error" id="modelError" data-error-for="model" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 15.5h.01"/></svg>
+                      Please select a model.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Year -->
+                <div class="vstep" data-step="year">
+                  <div class="vstep-rail">
+                    <span class="vstep-dot"><span>3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    <span class="vstep-line"></span>
+                  </div>
+                  <div class="vstep-body">
+                    <div class="vstep-label-row">
+                      <label for="yearInput">Year</label>
+                      <span class="combo-tag">Select or type your own</span>
+                    </div>
+                    <div class="combo" id="yearWrap">
+                      <div class="combo-control">
+                        <input type="text" id="yearInput" class="combo-input" role="combobox" inputmode="numeric" aria-expanded="false" aria-haspopup="listbox" aria-controls="yearListbox" aria-autocomplete="list" aria-describedby="yearError" autocomplete="off" spellcheck="false" placeholder="Select a model first" disabled>
+                        <button type="button" class="combo-clear-btn" id="yearClear" aria-label="Clear year" tabindex="-1">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        <svg class="select-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                        <div class="select-skeleton" aria-hidden="true"></div>
+                      </div>
+                      <ul class="combo-listbox" id="yearListbox" role="listbox" aria-label="Year options" aria-hidden="true"></ul>
+                    </div>
+                    <p class="vstep-hint is-error" id="yearError" data-error-for="year" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 15.5h.01"/></svg>
+                      Please select a year.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Variant -->
+                <div class="vstep" data-step="variant">
+                  <div class="vstep-rail">
+                    <span class="vstep-dot"><span>4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                  </div>
+                  <div class="vstep-body">
+                    <div class="vstep-label-row">
+                      <label for="variantInput">Variant</label>
+                      <span class="combo-tag">Search or type your own</span>
+                    </div>
+                    <div class="combo" id="variantWrap">
+                      <div class="combo-control">
+                        <input type="text" id="variantInput" class="combo-input" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="variantListbox" aria-autocomplete="list" aria-describedby="variantError" autocomplete="off" spellcheck="false" placeholder="Select a year first" disabled>
+                        <button type="button" class="combo-clear-btn" id="variantClear" aria-label="Clear variant" tabindex="-1">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                        <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                        <svg class="select-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                        <div class="select-skeleton" aria-hidden="true"></div>
+                      </div>
+                      <ul class="combo-listbox" id="variantListbox" role="listbox" aria-label="Variant options" aria-hidden="true"></ul>
+                    </div>
+                    <p class="vstep-hint is-error" id="variantError" data-error-for="variant" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 15.5h.01"/></svg>
+                      Please select a variant.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span class="form-card-step">Step 2</span>
+                  <h3>Personalization</h3>
+                </div>
+
+                <div class="field">
+                  <label for="nickname">Nickname</label>
+                  <div class="field-input-wrap">
+                    <input type="text" id="nickname" placeholder="My Daily Driver" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="field" style="margin-bottom:0;">
+                  <label for="regNumber">Registration Number<span class="optional-tag">Optional</span></label>
+                  <div class="field-input-wrap">
+                    <input type="text" id="regNumber" placeholder="KA01AB1234" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-row-label">Set as Primary Vehicle</div>
+                    <div class="toggle-row-sub">Used by default for routing and charging recommendations.</div>
+                  </div>
+                  <label class="ev-switch" for="primaryToggle">
+                    <input type="checkbox" id="primaryToggle" role="switch" aria-checked="false">
+                    <span class="ev-switch-track"><span class="ev-switch-thumb"></span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-actions-row">
+                <button type="submit" class="btn-standard" id="saveVehicleBtn">
+                  <span class="spinner"></span>
+                  <span class="btn-label">Save Vehicle</span>
+                </button>
+                <a href="vehicles.html" class="btn-ghost" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">Cancel</a>
+              </div>
+            </div>
+
+            <!-- RIGHT: spec summary -->
+            <div class="vehicle-spec-col">
+              <div class="spec-card">
+                <div class="spec-card-empty" id="specEmpty">
+                  <div class="empty-state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M4 8h16M5 8v11.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M9 13h6M9 16.5h4"/></svg></div>
+                  <h3>Vehicle Specifications</h3>
+                  <p>Select a brand, model, year, and variant to preview battery, range, and charging specs.</p>
+                </div>
+                <div class="spec-card-filled" id="specFilled" hidden>
+                  <div class="spec-card-head">
+                    <span class="spec-vehicle-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 4.6 8.8A2 2 0 0 1 6.5 7.5h11a2 2 0 0 1 1.9 1.3l1.6 4.7"/><rect x="2.5" y="13.5" width="19" height="5" rx="1.5"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg></span>
+                    <div>
+                      <div class="spec-vehicle-name" id="specVehicleName">—</div>
+                      <div class="spec-vehicle-sub" id="specVehicleSub">—</div>
+                    </div>
+                  </div>
+                  <div class="spec-grid" id="specGrid"></div>
+                  <p class="spec-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4.5M12 8h.01"/></svg>
+                    Manufacturer figures shown for reference — real-world range varies with driving conditions.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script type="module" src="/src/js/add-vehicle.js"></script>
+</body>
+</html>

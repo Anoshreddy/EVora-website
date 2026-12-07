@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>EVora — Verify your email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/css/auth.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- ============ LEFT: brand visual panel ============ -->
+  <aside class="auth-visual" id="authVisual">
+    <div class="auth-visual-bg"></div>
+    <div class="auth-visual-sheen"></div>
+    <div class="auth-visual-ring" aria-hidden="true"></div>
+
+    <a href="index.html" class="auth-logo" aria-label="EVora home">
+      <svg viewBox="0 0 204 42" xmlns="http://www.w3.org/2000/svg">
+        <line x1="21" y1="36.4" x2="21" y2="21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="21" y1="21" x2="11.2" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="21" y1="21" x2="30.8" y2="6.3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="21" cy="21" r="2.45" fill="#00B8A9"/>
+        <line x1="60.4" y1="5.5" x2="60.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60.4" y1="5.5" x2="74.4" y2="5.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60.4" y1="20.6" x2="70" y2="20.6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="60.4" y1="35.7" x2="74.4" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="86.9" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="119.3" y1="5.5" x2="103.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="140.7" cy="25.4" r="9.76" fill="none" stroke="currentColor" stroke-width="5.5"/>
+        <line x1="163.5" y1="35.7" x2="163.5" y2="15.1" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M163.5 15.1 Q163.5 10.7 170.9 12.9" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="193" y1="15.1" x2="184.9" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="193" y1="15.1" x2="201.1" y2="35.7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+
+    <div class="auth-visual-center">
+      <div class="auth-visual-content">
+        <div class="auth-eyebrow">ONE STEP LEFT</div>
+        <h1>Almost<br><em>there.</em></h1>
+        <p>Confirm your email to unlock your EVora account.</p>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute">
+      <g id="logoMarkFull" fill="none" stroke="currentColor" stroke-linecap="round">
+        <line x1="21" y1="36.4" x2="21" y2="21" stroke-width="3.5"/>
+        <line x1="21" y1="21" x2="11.2" y2="6.3" stroke-width="3.5"/>
+        <line x1="21" y1="21" x2="30.8" y2="6.3" stroke-width="3.5"/>
+        <line x1="60.4" y1="5.5" x2="60.4" y2="35.7" stroke-width="5.5"/>
+        <line x1="60.4" y1="5.5" x2="74.4" y2="5.5" stroke-width="5.5"/>
+        <line x1="60.4" y1="20.6" x2="70" y2="20.6" stroke-width="5.5"/>
+        <line x1="60.4" y1="35.7" x2="74.4" y2="35.7" stroke-width="5.5"/>
+        <line x1="86.9" y1="5.5" x2="103.1" y2="35.7" stroke-width="5.5"/>
+        <line x1="119.3" y1="5.5" x2="103.1" y2="35.7" stroke-width="5.5"/>
+        <circle cx="140.7" cy="25.4" r="9.76" stroke-width="5.5"/>
+        <line x1="163.5" y1="35.7" x2="163.5" y2="15.1" stroke-width="5.5"/>
+        <path d="M163.5 15.1 Q163.5 10.7 170.9 12.9" stroke-width="5.5"/>
+        <line x1="193" y1="15.1" x2="184.9" y2="35.7" stroke-width="5.5"/>
+        <line x1="193" y1="15.1" x2="201.1" y2="35.7" stroke-width="5.5"/>
+      </g>
+    </svg>
+
+    <div class="auth-visual-footer"><span class="dot"></span>ENCRYPTED CONNECTION · EVORA © 2026</div>
+  </aside>
+
+  <!-- ============ RIGHT: form panel ============ -->
+  <main class="auth-main">
+
+    <div class="auth-mobile-header">
+      <svg viewBox="0 0 204 42" xmlns="http://www.w3.org/2000/svg" style="color:#123A40">
+        <use href="#logoMarkFull"/>
+      </svg>
+    </div>
+
+    <div class="auth-card status-card" id="screen-verify">
+      <div class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.2 9-6.2"/></svg>
+      </div>
+      <h2>Verify your email</h2>
+      <p>Verify your email before accessing EVora. We sent a link to <span class="em-target" id="ve-email" data-email-target>you@company.com</span>.</p>
+
+      <div class="status-actions">
+        <button type="button" class="btn-standard" id="ve-continue">
+          <span class="btn-label">I've Verified — Continue</span>
+        </button>
+        <button type="button" class="btn-ghost" id="ve-resend" data-action="resend-verify">Resend Verification</button>
+        <a href="signin.html" class="btn-text" style="margin:2px auto 0;">Change Email</a>
+      </div>
+
+      <p class="resend-note" id="ve-resend-note"></p>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script type="module" src="/src/js/auth.js"></script>
+</body>
+</html>
